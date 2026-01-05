@@ -1,0 +1,164 @@
+<!--
+        Site Desenvolvido por Israel Nicolau
+        2026
+        Github: https://github.com/israelsnicolau
+        E-mail: contato.corexbr@gmail.com
+        -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Core X - Gerador de QR Code</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+  <link rel="icon" type="image/png" href="midia/x.png">
+  <!--ANIMACAO-->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            fadeIn: 'fadeIn 1s ease-out forwards',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col animate-fadeIn">
+
+    <!-- DIV GERADOR DE QRCODE -->
+    <div class="flex flex-col items-center flex-grow justify-center pb-16">
+
+        <img src="midia/LogoCoreX.png" alt="Core X Logo" class="mb-6 w-full max-w-xs"/>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md shadow-green-500 w-full max-w-md">
+
+            <h1 class="text-2xl font-bold text-center mb-4 text-green-500">
+                GERADOR DE QR CODE
+            </h1>
+
+            <input
+                type="text"
+                placeholder="Digite um link ou texto"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+
+            <button class="w-full bg-gray-200 text-black py-2 rounded-lg hover:bg-green-500 hover:text-white transition">
+                Gerar QR Code
+            </button>
+
+            <div id="qrcode" class="mt-6 flex justify-center animate-fadeIn"></div>
+
+            <br>
+
+             <button id="downloadBtn" class="hidden w-full bg-gray-200 text-black py-2 rounded-lg hover:bg-green-500 hover:text-white transition">
+                Baixar QR Code
+            </button>
+
+        </div>
+
+       
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-green-500 text-white py-8 mt-auto">
+        <div class="pt-1 text-center text-xs">
+            © 2026 COREX BR TECNOLOGIA. Todos os direitos reservados.<br>
+            <a href="https://github.com/israelsnicolau">DESENVOLVIDO POR ISRAEL NICOLAU</a>
+        </div>
+    </footer>
+
+    <!-- BIBLIOTECA QR CODE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const input = document.querySelector('input');
+const button = document.querySelector('button');
+const qrcodeContainer = document.getElementById('qrcode');
+const downloadBtn = document.getElementById('downloadBtn');
+
+button.addEventListener("click", () => {
+    const texto = input.value.trim();
+
+    if (!texto) {
+        alert("Digite um texto ou link");
+        return;
+    }
+
+    qrcodeContainer.innerHTML = "";
+    downloadBtn.classList.add('hidden');
+
+    new QRCode(qrcodeContainer, {
+        text: texto,
+        width: 200,
+        height: 200,
+    });
+
+    downloadBtn.classList.remove('hidden');
+});
+
+downloadBtn.addEventListener("click", () => {
+    const canvas = qrcodeContainer.querySelector('canvas');
+    if (!canvas) return;
+
+    const image = canvas.toDataURL("image/png");
+    const link = document.createElement('a');
+    link.href = image;
+    link.download = 'qrcode-corex.png';
+    link.click();
+});
+
+           
+    </script>
+
+</body>
+</html>
